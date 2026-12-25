@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis - Self-Healing Security Platform</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <noscript>Aegis needs JavaScript.</noscript>
+
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <div class="brand"><img src="/static/icon.svg" alt="" width="40" height="40"><h1>Aegis</h1></div>
+      <label>Username <input name="username" autocomplete="username" required maxlength="64"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="button primary">Sign in</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><img src="/static/icon.svg" alt="" width="36" height="36"><span>Aegis</span></div>
+      <nav id="nav" aria-label="Main"></nav>
+      <button id="logout" class="nav-link logout">Log out</button>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <button id="menu" class="button menu" aria-controls="sidebar" aria-expanded="false">Menu</button>
+        <h2 id="title">Dashboard</h2>
+        <div class="topbar-right">
+          <span id="live" class="live" role="status">Connecting</span>
+          <a href="#alerts" id="bell" class="bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3C7.7 6.2 6 8.4 6 11v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span id="bell-count" hidden></span>
+          </a>
+          <div class="who"><strong id="who-name"></strong><span id="who-role"></span></div>
+        </div>
+      </header>
+      <p id="banner" class="banner" hidden></p>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

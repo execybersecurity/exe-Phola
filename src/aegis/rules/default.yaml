@@ -1,0 +1,126 @@
+# Built-in detection rules. See docs/detection-rules.md for the format.
+# `target` is the URL-decoded path and query string.
+
+- id: web-sqli
+  title: SQL injection attempt
+  severity: high
+  kind: web
+  mitre: T1190
+  match:
+    target: >-
+      (?i)(?:\bunion\b[\s/*()]{1,20}(?:all\b[\s/*()]{1,20})?select\b|['"]\s{0,5}(?:or|and)\s{1,5}['"]?\w{1,20}['"]?\s{0,5}=|\b(?:sleep|benchmark|pg_sleep)\s{0,3}\(\s{0,3}\d|waitfor\s{1,5}delay|\binformation_schema\b|['";]\s{0,5}(?:drop\s{1,5}table|insert\s{1,5}into|delete\s{1,5}from)\b)
+  respond: block_ip
+
+- id: web-path-traversal
+  title: Path traversal attempt
+  severity: high
+  kind: web
+  mitre: T1083
+  match:
+    target: (?i)(?:(?:\.\.[/\\]){2,}|/etc/(?:passwd|shadow)\b|\bwin\.ini\b|php://(?:filter|input))
+  respond: block_ip
+
+- id: web-command-injection
+  title: Command injection attempt
+  severity: critical
+  kind: web
+  mitre: T1059
+  match:
+    target: (?i)(?:[;|`]|\$\(|&&)\s{0,5}(?:cat|wget|curl|nc|ncat|bash|sh|id|whoami|uname|powershell)\b(?:[\s;|)`]|$)
+  respond: block_ip
+
+- id: web-xss
+  title: Cross-site scripting probe
+  severity: medium
+  kind: web
+  mitre: T1059.007
+  match:
+    target: (?i)(?:<script\b|javascript:|<(?:img|svg|iframe|body)\b[^>]{0,200}\bon\w{3,20}\s{0,3}=)
+  threshold: 3
+  window: 300
+  respond: block_ip
+
+- id: web-log4shell-target
+  title: Log4Shell (JNDI) exploit attempt in URL
+  severity: critical
+  kind: web
+  mitre: T1190
+  match:
+    target: (?i)\$\{(?:jndi:|[^}]{0,60}\$\{(?:lower|upper|::-))
+  respond: block_ip
+
+- id: web-log4shell-agent
+  title: Log4Shell (JNDI) exploit attempt in User-Agent
+  severity: critical
+  kind: web
+  mitre: T1190
+  match:
+    agent: (?i)\$\{(?:jndi:|[^}]{0,60}\$\{(?:lower|upper|::-))
+  respond: block_ip
+
+- id: web-secret-probe
+  title: Probing for exposed secrets
+  severity: medium
+  kind: web
+  mitre: T1595.003
+  match:
+    path: (?i)(?:/\.env(?:\.|$)|/\.git/(?:config|HEAD)|/\.aws/credentials|/wp-config\.php\.|/id_rsa$|/\.ssh/)
+  threshold: 3
+  window: 300
+  respond: block_ip
+
+- id: web-scanner
+  title: Known vulnerability scanner
+  severity: medium
+  kind: web
+  mitre: T1595.002
+  match:
+    agent: (?i)\b(?:sqlmap|nikto|nuclei|masscan|zgrab|dirbuster|gobuster|wpscan|acunetix|nessus)\b
+  respond: block_ip
+
+- id: web-enumeration
+  title: Content enumeration (many distinct missing pages)
+  severity: medium
+  kind: web
+  mitre: T1595.003
+  match:
+    status: ^404$
+  distinct: path
+  threshold: 40
+  window: 60
+  respond: block_ip
+
+- id: web-login-bruteforce
+  title: Web login brute force
+  severity: high
+  kind: web
+  mitre: T1110
+  match:
+    method: ^POST$
+    path: (?i)(?:login|signin|sign-in|auth|session)
+    status: ^(?:401|403|429)$
+  threshold: 10
+  window: 120
+  respond: block_ip
+
+- id: ssh-bruteforce
+  title: SSH brute force
+  severity: high
+  kind: auth
+  mitre: T1110.001
+  match:
+    outcome: ^failure$
+  threshold: 5
+  window: 120
+  respond: block_ip
+
+- id: ssh-login-after-bruteforce
+  title: Successful SSH login after brute force
+  severity: critical
+  kind: auth
+  mitre: T1078
+  match:
+    outcome: ^success$
+  after: ssh-bruteforce
+  within: 86400
+  respond: block_ip

@@ -1,0 +1,17 @@
+services:
+  aegis:
+    build: .
+    image: aegis:1.0.0
+    restart: unless-stopped
+    network_mode: host          # blocks must apply to the host, not to a container network
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    group_add: ["4"]            # "adm", which can read logs on Debian and Ubuntu
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ./config:/etc/aegis:ro
+      - /var/log:/var/log:ro
+      - aegis-data:/var/lib/aegis
+volumes:
+  aegis-data:

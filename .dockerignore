@@ -1,0 +1,8 @@
+.git
+.github
+.venv
+docs
+tests
+dist
+config
+**/__pycache__

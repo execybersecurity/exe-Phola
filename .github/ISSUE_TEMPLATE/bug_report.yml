@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Security problem? Follow SECURITY.md instead. Remove real addresses and usernames from logs.
+  - type: textarea
+    id: what
+    attributes: {label: "What happened, and what did you expect?"}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Aegis version and Linux distribution}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: Relevant log output, render: text}

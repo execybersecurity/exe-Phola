@@ -1,0 +1,61 @@
+# Aegis configuration. Every key is documented in docs/configuration.md.
+# Validate changes with: aegis -c /etc/aegis/aegis.yaml check
+
+data_dir: /var/lib/aegis
+
+server:
+  host: 127.0.0.1        # keep on loopback and put an HTTPS proxy in front
+  port: 8443
+  # tls_cert: /etc/aegis/tls.crt
+  # tls_key: /etc/aegis/tls.key
+  # trusted_proxies: [127.0.0.1]
+
+sources:
+  - {name: web, path: /var/log/nginx/access.log, format: access}
+  - {name: ssh, path: /var/log/auth.log, format: sshd}
+
+firewall:
+  backend: dry-run       # change to nftables once you trust the detections
+  block_seconds: 3600
+  max_auto_blocks_per_hour: 100
+  never_block:           # add your office, VPN, load balancer and CDN ranges
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - fc00::/7
+
+response:
+  default_mode: approve  # observe | approve | auto
+  modes: {}
+    # heal_service: auto
+    # block_ip: auto
+
+services: []
+  # - name: Website
+  #   type: http
+  #   url: http://127.0.0.1:8080/health
+  #   interval_seconds: 15
+  #   failures: 3
+  #   heal:
+  #     command: [systemctl, restart, my-website.service]
+  #     verify_seconds: 30
+  #     max_attempts: 3
+  #     window_minutes: 30
+
+integrity:
+  paths: []              # for example [/var/www/html]
+  exclude: []            # for example ["*/cache/*", "*/uploads/*"]
+  interval_seconds: 60
+
+vulnerabilities:
+  manifests: []          # requirements.txt or package-lock.json files
+  interval_hours: 24
+  # post_patch_command: [/srv/app/venv/bin/pip, install, -r, /srv/app/requirements.txt]
+
+webhooks: []
+  # - url_env: AEGIS_WEBHOOK_URL
+  #   secret_env: AEGIS_WEBHOOK_SECRET
+  #   format: json       # or slack
+  #   min_severity: high
+
+retention_days: 90

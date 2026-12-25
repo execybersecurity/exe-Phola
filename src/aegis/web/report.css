@@ -1,0 +1,4 @@
+body { font: 15px/1.5 system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #1f2937; }
+h1 { font-size: 26px; } h2 { font-size: 18px; margin-top: 28px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #d1d5db; overflow-wrap: anywhere; }

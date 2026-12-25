@@ -1,0 +1,15 @@
+name: Detection gap or false alarm
+description: An attack was missed, or ordinary traffic was flagged
+labels: [detection]
+body:
+  - type: dropdown
+    id: type
+    attributes: {label: Type, options: [Missed attack, False alarm]}
+    validations: {required: true}
+  - type: input
+    id: rule
+    attributes: {label: Rule id, if known}
+  - type: textarea
+    id: sample
+    attributes: {label: Sample log line with real addresses removed, render: text}
+    validations: {required: true}
