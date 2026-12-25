@@ -1,4 +1,4 @@
-// Aegis dashboard. Log data is attacker-controlled, so everything is inserted as text
+// Phola dashboard. Log data is attacker-controlled, so everything is inserted as text
 // through h(); nothing in this file parses strings as HTML.
 
 const $ = (id) => document.getElementById(id);
@@ -252,7 +252,7 @@ const views = {
     const save = (e) => act({ currentTarget: e.target }, "/settings/modes", "PUT", { modes: { [e.target.name]: e.target.value } }, "Saved");
     const modes = [["observe", "Observe only"], ["approve", "Ask for approval"], ["auto", "Act automatically"]];
     return [
-      card("How Aegis responds", Object.entries(s.modes).map(([kind, mode]) => h("div", { class: "row" },
+      card("How Phola responds", Object.entries(s.modes).map(([kind, mode]) => h("div", { class: "row" },
         h("label", { for: `mode-${kind}` }, ACTION[kind]),
         h("select", { id: `mode-${kind}`, name: kind, disabled: !can("admin"), onchange: save }, modes.map(([v, t]) => h("option", { value: v, selected: v === mode }, t)))))),
       card("Firewall", h("dl", {}, h("dt", {}, "Backend"), h("dd", {}, s.firewall.backend === "nftables" ? "nftables (blocking for real)" : "Dry run (decisions are recorded, nothing is blocked)"),
@@ -311,7 +311,7 @@ async function refresh() {
       $("bell").setAttribute("aria-label", `${overview.urgent} urgent alerts`);
     } while (again);
   } catch (error) {
-    if (error.status !== 401) toast(error.message || "Could not reach Aegis");
+    if (error.status !== 401) toast(error.message || "Could not reach Phola");
   } finally { refreshing = false; }
 }
 

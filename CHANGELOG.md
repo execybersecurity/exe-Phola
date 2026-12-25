@@ -4,7 +4,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## 1.0.0 - 2026-12-25
 
-First release.
+First release. Developed under the working name Aegis and renamed before release.
 
 - Detection for web and SSH logs, request spikes, file changes, service failures and vulnerable dependencies
 - Responses with approval, limits, verification and undo: block, quarantine, restore, restart, patch

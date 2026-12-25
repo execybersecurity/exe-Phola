@@ -13,20 +13,20 @@ from pathlib import Path
 import httpx
 from packaging.version import Version
 
-from aegis.anomaly import TrafficMonitor
-from aegis.config import SEVERITIES, Config
-from aegis.detection import Detection, RuleEngine, load_rules
-from aegis.firewall import Firewall, make_firewall
-from aegis.health import check
-from aegis.integrity import IntegrityMonitor
-from aegis.notify import Notifier
-from aegis.parsers import parse_line
-from aegis.responder import FAST, SLOW, Responder
-from aegis.sources import LogTailer
-from aegis.store import Store
-from aegis.vulns import VulnerabilityScanner
+from phola.anomaly import TrafficMonitor
+from phola.config import SEVERITIES, Config
+from phola.detection import Detection, RuleEngine, load_rules
+from phola.firewall import Firewall, make_firewall
+from phola.health import check
+from phola.integrity import IntegrityMonitor
+from phola.notify import Notifier
+from phola.parsers import parse_line
+from phola.responder import FAST, SLOW, Responder
+from phola.sources import LogTailer
+from phola.store import Store
+from phola.vulns import VulnerabilityScanner
 
-log = logging.getLogger("aegis.engine")
+log = logging.getLogger("phola.engine")
 
 DEDUPE_SECONDS = 3600
 DISMISS_SECONDS = 86400

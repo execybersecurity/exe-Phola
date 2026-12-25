@@ -1,15 +1,15 @@
 [Unit]
-Description=Aegis self-healing security platform
+Description=exe Phola self-healing security platform
 After=network-online.target nftables.service
 Wants=network-online.target
 
 [Service]
-User=aegis
-Group=aegis
+User=phola
+Group=phola
 SupplementaryGroups=adm
-EnvironmentFile=-/etc/aegis/aegis.env
-ExecStartPre=/opt/aegis/bin/aegis -c /etc/aegis/aegis.yaml check
-ExecStart=/opt/aegis/bin/aegis -c /etc/aegis/aegis.yaml serve
+EnvironmentFile=-/etc/phola/phola.env
+ExecStartPre=/opt/phola/bin/phola -c /etc/phola/phola.yaml check
+ExecStart=/opt/phola/bin/phola -c /etc/phola/phola.yaml serve
 Restart=always
 RestartSec=5
 
@@ -17,7 +17,7 @@ AmbientCapabilities=CAP_NET_ADMIN
 CapabilityBoundingSet=CAP_NET_ADMIN
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=/var/lib/aegis
+ReadWritePaths=/var/lib/phola
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=yes

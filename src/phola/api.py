@@ -20,13 +20,13 @@ from fastapi.responses import (
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field, StringConstraints
 
-from aegis import __version__, report
-from aegis.config import ActionKind, Mode, Strict
-from aegis.engine import Engine
-from aegis.responder import ActionError
-from aegis.security import ROLES, Accounts, Throttle
+from phola import __version__, report
+from phola.config import ActionKind, Mode, Strict
+from phola.engine import Engine
+from phola.responder import ActionError
+from phola.security import ROLES, Accounts, Throttle
 
-COOKIE = "aegis_session"
+COOKIE = "phola_session"
 MAX_BODY = 10 * 1024 * 1024
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
@@ -73,7 +73,7 @@ def create_app(engine: Engine, *, run_engine: bool = True) -> FastAPI:
             await asyncio.to_thread(engine.stop)
 
     app = FastAPI(
-        title="Aegis", version=__version__, lifespan=lifespan,
+        title="exe Phola", version=__version__, lifespan=lifespan,
         docs_url=None, redoc_url=None, openapi_url=None,
     )
 
@@ -306,7 +306,7 @@ def create_app(engine: Engine, *, run_engine: bool = True) -> FastAPI:
     def report_csv(user: Viewer, days: Days = 7) -> PlainTextResponse:
         return PlainTextResponse(
             report.incidents_csv(store, days, engine.clock()), media_type="text/csv",
-            headers={"Content-Disposition": f'attachment; filename="aegis-incidents-{days}d.csv"'},
+            headers={"Content-Disposition": f'attachment; filename="phola-incidents-{days}d.csv"'},
         )
 
     @app.get("/api/v1/reports/print")
@@ -434,23 +434,23 @@ def create_app(engine: Engine, *, run_engine: bool = True) -> FastAPI:
         def label(value: str) -> str:
             return value.replace("\\", r"\\").replace('"', r"\"").replace("\n", r"\n")
 
-        lines = ["# TYPE aegis_incidents gauge"]
+        lines = ["# TYPE phola_incidents gauge"]
         for r in store.all(
             "SELECT severity, status, COUNT(*) AS n FROM incidents GROUP BY severity, status"
         ):
             lines.append(
-                f'aegis_incidents{{severity="{r["severity"]}",status="{r["status"]}"}} {r["n"]}'
+                f'phola_incidents{{severity="{r["severity"]}",status="{r["status"]}"}} {r["n"]}'
             )
-        lines.append("# TYPE aegis_actions gauge")
+        lines.append("# TYPE phola_actions gauge")
         for r in store.all("SELECT kind, status, COUNT(*) AS n FROM actions GROUP BY kind, status"):
-            lines.append(f'aegis_actions{{kind="{r["kind"]}",status="{r["status"]}"}} {r["n"]}')
-        lines.append("# TYPE aegis_service_up gauge")
+            lines.append(f'phola_actions{{kind="{r["kind"]}",status="{r["status"]}"}} {r["n"]}')
+        lines.append("# TYPE phola_service_up gauge")
         for r in store.all("SELECT name, status FROM services"):
             up = int(r["status"] != "down")
-            lines.append(f'aegis_service_up{{service="{label(r["name"])}"}} {up}')
-        lines.append("# TYPE aegis_open_vulnerabilities gauge")
+            lines.append(f'phola_service_up{{service="{label(r["name"])}"}} {up}')
+        lines.append("# TYPE phola_open_vulnerabilities gauge")
         total = store.scalar("SELECT COUNT(*) FROM vulnerabilities WHERE status='open'")
-        lines.append(f"aegis_open_vulnerabilities {total}")
+        lines.append(f"phola_open_vulnerabilities {total}")
         return PlainTextResponse("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
 
     # -- live updates --------------------------------------------------------------------------
@@ -486,7 +486,7 @@ def create_app(engine: Engine, *, run_engine: bool = True) -> FastAPI:
             feed(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"}
         )
 
-    web = resources.files("aegis").joinpath("web")
+    web = resources.files("phola").joinpath("web")
 
     @app.get("/")
     def index() -> FileResponse:

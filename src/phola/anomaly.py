@@ -6,7 +6,7 @@ import math
 from collections import Counter
 from dataclasses import dataclass
 
-from aegis.config import AnomalyConfig
+from phola.config import AnomalyConfig
 
 ALPHA = 0.05
 MAX_CLIENTS = 20_000

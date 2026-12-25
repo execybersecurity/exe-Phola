@@ -1,6 +1,6 @@
 # Architecture
 
-Aegis is one Python process: a set of supervised worker threads, a SQLite database and a web server.
+Phola is one Python process: a set of supervised worker threads, a SQLite database and a web server.
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ and active blocks are applied to the firewall again at start-up with the time th
 **Repeats become one incident.** The same rule and address within an hour adds to the open incident.
 Problems with a file or service stay one incident until solved. A dismissed incident stays quiet for 24 hours.
 
-**A person's "no" holds.** After a rejection or an undo, Aegis does not propose the same type of
+**A person's "no" holds.** After a rejection or an undo, Phola does not propose the same type of
 action again for that incident.
 
 **Fast and slow work are separate.** Blocks and file repairs have their own executor, so a service

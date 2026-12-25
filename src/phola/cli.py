@@ -16,29 +16,29 @@ import uvicorn
 import yaml
 from pydantic import ValidationError
 
-from aegis import __version__
-from aegis.api import create_app
-from aegis.config import Config, load_config
-from aegis.detection import RuleEngine, load_rules
-from aegis.engine import Engine
-from aegis.parsers import parse_line
-from aegis.security import ROLES, SCOPES, Accounts
-from aegis.store import Store
+from phola import __version__
+from phola.api import create_app
+from phola.config import Config, load_config
+from phola.detection import RuleEngine, load_rules
+from phola.engine import Engine
+from phola.parsers import parse_line
+from phola.security import ROLES, SCOPES, Accounts
+from phola.store import Store
 
-log = logging.getLogger("aegis")
-DEFAULT_CONFIG = "/etc/aegis/aegis.yaml"
+log = logging.getLogger("phola")
+DEFAULT_CONFIG = "/etc/phola/phola.yaml"
 
 
 def _open_store(config: Config) -> Store:
     config.data_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-    return Store(config.data_dir / "aegis.db")
+    return Store(config.data_dir / "phola.db")
 
 
 def _run(config: Config, engine: Engine) -> None:
     server = config.server
     if server.host not in ("127.0.0.1", "::1", "localhost") and not server.tls_cert:
         log.warning(
-            "Listening on %s without TLS. Put Aegis behind an HTTPS proxy or set tls_cert.",
+            "Listening on %s without TLS. Put Phola behind an HTTPS proxy or set tls_cert.",
             server.host,
         )
     uvicorn.run(
@@ -54,25 +54,25 @@ def cmd_serve(args: argparse.Namespace) -> int:
     store = _open_store(config)
     if not store.scalar("SELECT 1 FROM users"):
         print("No users yet. Create one first:\n"
-              f"  aegis -c {args.config} user add admin --role admin", file=sys.stderr)
+              f"  phola -c {args.config} user add admin --role admin", file=sys.stderr)
         return 1
     engine = Engine(config, store)
-    log.info("Aegis %s on %s:%s, firewall %s", __version__, config.server.host,
+    log.info("Phola %s on %s:%s, firewall %s", __version__, config.server.host,
              config.server.port, config.firewall.backend)
     _run(config, engine)
     return 0
 
 
 def cmd_demo(args: argparse.Namespace) -> int:
-    from aegis.demo import Scenario, prepare
+    from phola.demo import Scenario, prepare
 
-    with tempfile.TemporaryDirectory(prefix="aegis-demo-") as directory:
+    with tempfile.TemporaryDirectory(prefix="phola-demo-") as directory:
         root = Path(directory)
         config = prepare(root, args.port)
         store = _open_store(config)
         password = secrets.token_urlsafe(12)
         Accounts(store).set_user("demo", password, "admin")
-        print(f"\n  Aegis demo: http://127.0.0.1:{args.port}\n  Username:   demo\n"
+        print(f"\n  exe Phola demo: http://127.0.0.1:{args.port}\n  Username:   demo\n"
               f"  Password:   {password}\n\n  Simulated attacks begin after about 12 seconds. "
               "Press Ctrl+C to stop.\n", flush=True)
         scenario = Scenario(root)
@@ -92,10 +92,10 @@ def cmd_init(args: argparse.Namespace) -> int:
         return 1
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
-        resources.files("aegis").joinpath("aegis.example.yaml").read_text("utf-8"), "utf-8"
+        resources.files("phola").joinpath("phola.example.yaml").read_text("utf-8"), "utf-8"
     )
     target.chmod(0o640)
-    print(f"Wrote {target}. Edit it, then run: aegis -c {target} check")
+    print(f"Wrote {target}. Edit it, then run: phola -c {target} check")
     return 0
 
 
@@ -182,7 +182,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="aegis", description="Self-healing security platform")
+    parser = argparse.ArgumentParser(prog="phola", description="Self-healing security platform")
     parser.add_argument("-c", "--config", default=DEFAULT_CONFIG, help="default: %(default)s")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -190,7 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("init", help="write a commented starter configuration")
     commands.add_parser("check", help="validate the configuration and rules")
     commands.add_parser("serve", help="run the engine and dashboard")
-    demo = commands.add_parser("demo", help="try Aegis with simulated attacks")
+    demo = commands.add_parser("demo", help="try Phola with simulated attacks")
     demo.add_argument("--port", type=int, default=8443)
     test = commands.add_parser("test-rules", help="replay a log file without acting on it")
     test.add_argument("file")

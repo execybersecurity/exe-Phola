@@ -14,9 +14,9 @@ import httpx
 from packaging.utils import canonicalize_name
 from packaging.version import InvalidVersion, Version
 
-from aegis.config import VulnerabilityConfig
-from aegis.health import run_command
-from aegis.store import Store
+from phola.config import VulnerabilityConfig
+from phola.health import run_command
+from phola.store import Store
 
 _PIN = re.compile(
     r"^(?P<head>\s*(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]*\])?\s*==\s*)"
@@ -218,7 +218,7 @@ class VulnerabilityScanner:
 
     @staticmethod
     def _write(path: Path, text: str) -> None:
-        temporary = path.with_name(f".{path.name}.aegis")
+        temporary = path.with_name(f".{path.name}.phola")
         info = path.stat()
         with open(temporary, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)

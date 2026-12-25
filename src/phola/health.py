@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import httpx
 
-from aegis.config import ServiceMonitor
+from phola.config import ServiceMonitor
 
 
 @dataclass(slots=True)

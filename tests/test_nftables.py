@@ -1,20 +1,20 @@
-"""Runs against the real kernel firewall. Needs root: AEGIS_TEST_NFTABLES=1 pytest"""
+"""Runs against the real kernel firewall. Needs root: PHOLA_TEST_NFTABLES=1 pytest"""
 
 import os
 import subprocess
 
 import pytest
 
-from aegis.firewall import NftablesFirewall
+from phola.firewall import NftablesFirewall
 
 pytestmark = pytest.mark.skipif(
-    not os.environ.get("AEGIS_TEST_NFTABLES"), reason="changes the host firewall; opt in"
+    not os.environ.get("PHOLA_TEST_NFTABLES"), reason="changes the host firewall; opt in"
 )
 
 
 def ruleset():
     return subprocess.run(
-        ["nft", "list", "table", "inet", "aegis"], capture_output=True, text=True, check=True
+        ["nft", "list", "table", "inet", "phola"], capture_output=True, text=True, check=True
     ).stdout
 
 
@@ -37,4 +37,4 @@ def test_block_refresh_unblock():
         with pytest.raises(ValueError):
             firewall.block("1.1.1.1 } ; flush ruleset", 60)
     finally:
-        subprocess.run(["nft", "delete", "table", "inet", "aegis"], check=False)
+        subprocess.run(["nft", "delete", "table", "inet", "phola"], check=False)

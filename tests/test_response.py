@@ -3,7 +3,7 @@ import json
 import pytest
 from conftest import SQLI, Harness, access
 
-from aegis.responder import ActionError
+from phola.responder import ActionError
 
 IP = "203.0.113.9"
 AUTO = {"default_mode": "auto"}
@@ -160,8 +160,8 @@ def test_webhook_payload_is_signed(monkeypatch):
 
     import httpx
 
-    from aegis.config import WebhookConfig
-    from aegis.notify import Notifier
+    from phola.config import WebhookConfig
+    from phola.notify import Notifier
 
     seen = []
     monkeypatch.setenv("HOOK", "https://hooks.example/x")
@@ -173,4 +173,4 @@ def test_webhook_payload_is_signed(monkeypatch):
     incident = {"id": 1, "severity": "high", "title": "T", "source": "web"}
     assert notifier.deliver(notifier._targets[0], "incident.created", incident)
     expected = hmac.new(b"s3cret", seen[0].content, hashlib.sha256).hexdigest()
-    assert seen[0].headers["x-aegis-signature"] == f"sha256={expected}"
+    assert seen[0].headers["x-phola-signature"] == f"sha256={expected}"

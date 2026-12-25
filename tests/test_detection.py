@@ -1,10 +1,10 @@
 import pytest
 from conftest import access
 
-from aegis.anomaly import TrafficMonitor
-from aegis.config import AnomalyConfig
-from aegis.detection import RuleEngine, load_rules
-from aegis.parsers import clean_ip, parse_line
+from phola.anomaly import TrafficMonitor
+from phola.config import AnomalyConfig
+from phola.detection import RuleEngine, load_rules
+from phola.parsers import clean_ip, parse_line
 
 IP = "203.0.113.9"
 

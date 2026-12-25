@@ -5,11 +5,11 @@
 From a console or another address, unblock yourself in **Blocked addresses**. If you cannot reach the dashboard:
 
 ```bash
-sudo nft delete element inet aegis blocked4 '{ 203.0.113.9 }'   # blocked6 for IPv6
-sudo nft delete table inet aegis                                # or remove every block
+sudo nft delete element inet phola blocked4 '{ 203.0.113.9 }'   # blocked6 for IPv6
+sudo nft delete table inet phola                                # or remove every block
 ```
 
-Blocks that are still active return when Aegis restarts, so also undo them in the dashboard. Then add your address to `never_block`.
+Blocks that are still active return when Phola restarts, so also undo them in the dashboard. Then add your address to `never_block`.
 
 ## Too many false alarms
 
@@ -23,7 +23,7 @@ The incident note has the reason.
 | Note | Check |
 |---|---|
 | Could not run nft, or operation not permitted | nftables is installed and the service has `CAP_NET_ADMIN` |
-| Heal command failed | Run the command as the `aegis` user; check the polkit rule |
+| Heal command failed | Run the command as the `phola` user; check the polkit rule |
 | Heal command ran, but the service is still failing | The service's own logs; a longer `verify_seconds` |
 | Automatic healing paused | The service keeps failing. Fix the cause, then approve one more attempt |
 | Permission denied on a file | Folder permissions and `ReadWritePaths` |
@@ -32,19 +32,19 @@ The incident note has the reason.
 ## A planned deployment
 
 Deploy, check the site, then choose **Trust current files** in Settings. If `restore_file` is on
-`auto`, set it to `observe` before you deploy, or Aegis will undo your release.
+`auto`, set it to `observe` before you deploy, or Phola will undo your release.
 
 ## The dashboard says "Protection has stopped"
 
 ```bash
-systemctl status aegis
-journalctl -u aegis -n 100
+systemctl status phola
+journalctl -u phola -n 100
 ```
 
 ## A lost password
 
 ```bash
-sudo -u aegis /opt/aegis/bin/aegis user add NAME --role admin
+sudo -u phola /opt/phola/bin/phola user add NAME --role admin
 ```
 
 This resets the password and ends that user's sessions.
@@ -52,5 +52,5 @@ This resets the password and ends that user's sessions.
 ## Verify the audit log
 
 ```bash
-sudo -u aegis /opt/aegis/bin/aegis verify-audit     # exit code 2 means it was altered
+sudo -u phola /opt/phola/bin/phola verify-audit     # exit code 2 means it was altered
 ```

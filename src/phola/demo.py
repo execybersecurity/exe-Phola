@@ -17,7 +17,7 @@ import threading
 import time
 from pathlib import Path
 
-from aegis.config import Config
+from phola.config import Config
 
 PAGES = ["/", "/products", "/pricing", "/about", "/blog/launch", "/api/items?page=2", "/contact"]
 AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36"
@@ -37,7 +37,7 @@ def prepare(root: Path, port: int) -> Config:
     for name in ("access.log", "auth.log"):
         (root / name).touch()
     service_port = _free_port()
-    start = [sys.executable, "-m", "aegis.demo", str(service_port), str(root / "service.pid")]
+    start = [sys.executable, "-m", "phola.demo", str(service_port), str(root / "service.pid")]
     return Config.model_validate(
         {
             "data_dir": str(root / "data"),
@@ -61,7 +61,7 @@ def prepare(root: Path, port: int) -> Config:
                              "max_attempts": 20},
                 },
                 {
-                    "name": "Aegis API", "type": "http",
+                    "name": "Phola API", "type": "http",
                     "url": f"http://127.0.0.1:{port}/healthz", "interval_seconds": 5,
                 },
             ],
@@ -138,7 +138,7 @@ class Scenario:
 
 
 def _service(port: int, pidfile: Path) -> None:
-    """The throwaway web service that the demo kills and Aegis restarts."""
+    """The throwaway web service that the demo kills and Phola restarts."""
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
     class Handler(BaseHTTPRequestHandler):

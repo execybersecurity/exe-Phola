@@ -6,9 +6,9 @@ import sys
 import httpx
 import pytest
 
-from aegis.integrity import IntegrityError
-from aegis.sources import LogTailer
-from aegis.vulns import VulnerabilityScanner, read_manifest
+from phola.integrity import IntegrityError
+from phola.sources import LogTailer
+from phola.vulns import VulnerabilityScanner, read_manifest
 
 AUTO = {"default_mode": "auto"}
 SHELL = "<?php sys" + "tem($_" + "GET['c']); ?>"  # split so antivirus ignores this file

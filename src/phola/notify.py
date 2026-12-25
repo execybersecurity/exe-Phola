@@ -13,9 +13,9 @@ import time
 
 import httpx
 
-from aegis.config import SEVERITIES, WebhookConfig
+from phola.config import SEVERITIES, WebhookConfig
 
-log = logging.getLogger("aegis.notify")
+log = logging.getLogger("phola.notify")
 
 
 class Notifier:
@@ -77,7 +77,7 @@ class Notifier:
         headers = {"Content-Type": "application/json"}
         if secret:
             digest = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
-            headers["X-Aegis-Signature"] = f"sha256={digest}"
+            headers["X-Phola-Signature"] = f"sha256={digest}"
         for attempt in range(3):
             try:
                 with httpx.Client(timeout=10, transport=self._transport) as client:

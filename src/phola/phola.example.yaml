@@ -1,13 +1,13 @@
-# Aegis configuration. Every key is documented in docs/configuration.md.
-# Validate changes with: aegis -c /etc/aegis/aegis.yaml check
+# Phola configuration. Every key is documented in docs/configuration.md.
+# Validate changes with: phola -c /etc/phola/phola.yaml check
 
-data_dir: /var/lib/aegis
+data_dir: /var/lib/phola
 
 server:
   host: 127.0.0.1        # keep on loopback and put an HTTPS proxy in front
   port: 8443
-  # tls_cert: /etc/aegis/tls.crt
-  # tls_key: /etc/aegis/tls.key
+  # tls_cert: /etc/phola/tls.crt
+  # tls_key: /etc/phola/tls.key
   # trusted_proxies: [127.0.0.1]
 
 sources:
@@ -53,8 +53,8 @@ vulnerabilities:
   # post_patch_command: [/srv/app/venv/bin/pip, install, -r, /srv/app/requirements.txt]
 
 webhooks: []
-  # - url_env: AEGIS_WEBHOOK_URL
-  #   secret_env: AEGIS_WEBHOOK_SECRET
+  # - url_env: PHOLA_WEBHOOK_URL
+  #   secret_env: PHOLA_WEBHOOK_SECRET
   #   format: json       # or slack
   #   min_severity: high
 

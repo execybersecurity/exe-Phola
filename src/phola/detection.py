@@ -12,8 +12,8 @@ from typing import Literal
 import yaml
 from pydantic import Field, field_validator
 
-from aegis.config import Severity, Strict
-from aegis.parsers import Event
+from phola.config import Severity, Strict
+from phola.parsers import Event
 
 MAX_TRACKED = 50_000
 
@@ -60,7 +60,7 @@ class Detection:
 
 def load_rules(extra: list[Path] = [], disabled: list[str] = []) -> list[Rule]:  # noqa: B006
     """Load built-in rules, then files. A later rule replaces an earlier one with its id."""
-    documents = [resources.files("aegis").joinpath("rules/default.yaml").read_text("utf-8")]
+    documents = [resources.files("phola").joinpath("rules/default.yaml").read_text("utf-8")]
     documents += [p.read_text("utf-8") for p in extra]
     rules: dict[str, Rule] = {}
     for text in documents:

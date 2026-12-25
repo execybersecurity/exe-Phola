@@ -7,7 +7,7 @@ import io
 import time
 from html import escape
 
-from aegis.store import Store
+from phola.store import Store
 
 
 def build(store: Store, days: int, now: float) -> dict:
@@ -86,8 +86,8 @@ def printable(data: dict) -> str:
     median = data["median_response_seconds"]
     counted = ("label", "count")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<title>Aegis security report</title><link rel="stylesheet" href="/static/report.css">
-<h1>Aegis security report</h1>
+<title>exe Phola security report</title><link rel="stylesheet" href="/static/report.css">
+<h1>exe Phola security report</h1>
 <p>{_iso(data['from'])} to {_iso(data['to'])}</p>
 <p><strong>{data['incidents']}</strong> incidents. Median time from detection to completed response:
 <strong>{'no responses yet' if median is None else f'{median:.1f} seconds'}</strong>.</p>

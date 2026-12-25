@@ -16,7 +16,7 @@ ruff check . && pytest
 The firewall test changes the host's nftables, so run it on a disposable machine:
 
 ```bash
-sudo env "PATH=$PATH" AEGIS_TEST_NFTABLES=1 python -m pytest tests/test_nftables.py
+sudo env "PATH=$PATH" PHOLA_TEST_NFTABLES=1 python -m pytest tests/test_nftables.py
 ```
 
 Test files must not contain complete malware samples or the EICAR string. Build them from fragments,

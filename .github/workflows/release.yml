@@ -12,7 +12,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest
       - name: Check that the tag matches the package version
-        run: test "v$(aegis --version)" = "$GITHUB_REF_NAME"
+        run: test "v$(phola --version)" = "$GITHUB_REF_NAME"
       - run: python -m build
       - run: (cd dist && sha256sum * > SHA256SUMS)
       - run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes

@@ -17,8 +17,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from aegis.config import IntegrityConfig
-from aegis.store import Store
+from phola.config import IntegrityConfig
+from phola.store import Store
 
 # Built from fragments so antivirus does not flag this source file.
 _CONTENT_SIGNATURES = {
@@ -201,7 +201,7 @@ class IntegrityMonitor:
     @staticmethod
     def _write_new(path: Path, data: bytes, mode: int, owner: tuple[int, int] | None = None) -> None:
         """Write to a temporary sibling, then rename into place."""
-        temporary = path.with_name(f".aegis-{secrets.token_hex(8)}")
+        temporary = path.with_name(f".phola-{secrets.token_hex(8)}")
         fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         try:
             with os.fdopen(fd, "wb") as handle:

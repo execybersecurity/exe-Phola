@@ -10,7 +10,7 @@ import secrets
 import threading
 import time
 
-from aegis.store import Store
+from phola.store import Store
 
 ROLES = ("viewer", "analyst", "admin")
 SCOPES = ("ingest", "metrics")
@@ -138,7 +138,7 @@ class Accounts:
             raise ValueError(f"scope must be one of {', '.join(SCOPES)}")
         if self._store.scalar("SELECT 1 FROM tokens WHERE name=?", (name,)):
             raise ValueError(f"a token named {name!r} already exists")
-        token = f"aegis_{secrets.token_urlsafe(32)}"
+        token = f"phola_{secrets.token_urlsafe(32)}"
         with self._store.tx():
             self._store.run(
                 "INSERT INTO tokens(name,token_hash,scope,created) VALUES(?,?,?,?)",

@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "aegis-selfheal"
+name = "exe-phola"
 description = "Self-healing security platform: detect attacks, respond with approval, and verify recovery"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -34,20 +34,20 @@ dependencies = [
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "build>=1.2"]
 
 [project.scripts]
-aegis = "aegis.cli:main"
+phola = "phola.cli:main"
 
 [tool.hatch.version]
-path = "src/aegis/__init__.py"
+path = "src/phola/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/aegis"]
+packages = ["src/phola"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
 
 [tool.coverage.run]
-source = ["aegis"]
+source = ["phola"]
 
 [tool.ruff]
 line-length = 110
@@ -63,8 +63,8 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
-"src/aegis/demo.py" = ["S311"]
+"src/phola/demo.py" = ["S311"]
 # Interpolated SQL here is built from constants and placeholders; values are always bound.
-"src/aegis/api.py" = ["S608", "N806"]
-"src/aegis/report.py" = ["S608"]
-"src/aegis/responder.py" = ["S608"]
+"src/phola/api.py" = ["S608", "N806"]
+"src/phola/report.py" = ["S608"]
+"src/phola/responder.py" = ["S608"]

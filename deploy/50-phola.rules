@@ -1,8 +1,8 @@
-// Lets the aegis user restart the listed units and nothing else.
+// Lets the phola user restart the listed units and nothing else.
 polkit.addRule(function (action, subject) {
   var units = ["website.service"];
   if (action.id === "org.freedesktop.systemd1.manage-units" &&
-      subject.user === "aegis" &&
+      subject.user === "phola" &&
       action.lookup("verb") === "restart" &&
       units.indexOf(action.lookup("unit")) >= 0) {
     return polkit.Result.YES;

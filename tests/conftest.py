@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from aegis.config import Config
-from aegis.engine import Engine
-from aegis.responder import FAST, SLOW
-from aegis.store import Store
+from phola.config import Config
+from phola.engine import Engine
+from phola.responder import FAST, SLOW
+from phola.store import Store
 
 
 class Clock:
@@ -24,7 +24,7 @@ class Harness:
         self.config = Config.model_validate({"data_dir": str(tmp_path / "data"), **config})
         self.config.data_dir.mkdir(exist_ok=True)
         self.transport = config.pop("_transport", None)
-        self.store = Store(self.config.data_dir / "aegis.db")
+        self.store = Store(self.config.data_dir / "phola.db")
         self.engine = Engine(self.config, self.store, clock=clock)
         self.responder = self.engine.responder
 

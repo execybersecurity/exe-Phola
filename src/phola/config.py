@@ -141,7 +141,7 @@ class WebhookConfig(Strict):
 
 
 class Config(Strict):
-    data_dir: Path = Path("/var/lib/aegis")
+    data_dir: Path = Path("/var/lib/phola")
     server: ServerConfig = ServerConfig()
     sources: list[LogSource] = []
     rules_files: list[Path] = []

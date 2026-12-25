@@ -15,15 +15,15 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from aegis.config import ACTION_KINDS, Config
-from aegis.firewall import BlockPolicy, Firewall
-from aegis.health import check, run_command
-from aegis.integrity import IntegrityMonitor
-from aegis.parsers import clean_ip
-from aegis.store import Store
-from aegis.vulns import VulnerabilityScanner
+from phola.config import ACTION_KINDS, Config
+from phola.firewall import BlockPolicy, Firewall
+from phola.health import check, run_command
+from phola.integrity import IntegrityMonitor
+from phola.parsers import clean_ip
+from phola.store import Store
+from phola.vulns import VulnerabilityScanner
 
-log = logging.getLogger("aegis.responder")
+log = logging.getLogger("phola.responder")
 
 FAST = ("block_ip", "quarantine_file", "restore_file")
 SLOW = ("heal_service", "patch_dependency")

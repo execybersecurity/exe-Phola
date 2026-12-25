@@ -1,13 +1,13 @@
 # Configuration
 
-The file is YAML, by default `/etc/aegis/aegis.yaml`. Use `aegis -c FILE` for another path. Unknown
-keys are errors. Run `aegis check` after each edit, then restart the service.
+The file is YAML, by default `/etc/phola/phola.yaml`. Use `phola -c FILE` for another path. Unknown
+keys are errors. Run `phola check` after each edit, then restart the service.
 
 ## General
 
 | Key | Default | Meaning |
 |---|---|---|
-| `data_dir` | `/var/lib/aegis` | Database, golden copies and quarantine. Keep it private. |
+| `data_dir` | `/var/lib/phola` | Database, golden copies and quarantine. Keep it private. |
 | `retention_days` | `90` | How long incidents and traffic are kept. The audit log is never trimmed. |
 | `rules_files` | `[]` | Extra rule files. See [detection rules](detection-rules.md). |
 | `disabled_rules` | `[]` | Rule ids to switch off. |
@@ -28,7 +28,7 @@ format), `sshd` or `json` (one object per line, with the address in `ip` or `rem
 file is read from its end unless `from_start` is true.
 
 If a proxy or CDN is in front of the web server, its log must record the real client address (for
-nginx, the `realip` module). Otherwise Aegis would see the proxy as the attacker. Add proxy
+nginx, the `realip` module). Otherwise Phola would see the proxy as the attacker. Add proxy
 ranges to `never_block` as well.
 
 ## `firewall`
@@ -93,7 +93,7 @@ or every new file raises an alert.
 | `post_patch_timeout_seconds` | `600` | Limit for that command. |
 
 Only exact pins (`name==1.2.3`) are scanned in requirements files. Pins with hashes are not
-supported. Without `post_patch_command`, Aegis changes the file only, and you must redeploy.
+supported. Without `post_patch_command`, Phola changes the file only, and you must redeploy.
 
 ## `anomaly`
 
@@ -109,11 +109,11 @@ supported. Without `post_patch_command`, Aegis changes the file only, and you mu
 
 ```yaml
 webhooks:
-  - url_env: AEGIS_WEBHOOK_URL         # environment variable holding the URL
-    secret_env: AEGIS_WEBHOOK_SECRET   # optional; signs each request
+  - url_env: PHOLA_WEBHOOK_URL         # environment variable holding the URL
+    secret_env: PHOLA_WEBHOOK_SECRET   # optional; signs each request
     format: json                       # or slack
     min_severity: high
 ```
 
-With a secret, each request carries `X-Aegis-Signature: sha256=<HMAC-SHA256 of the body>`. Compare
-it in constant time. Aegis sends `incident.created` and `action.failed`, and tries three times.
+With a secret, each request carries `X-Phola-Signature: sha256=<HMAC-SHA256 of the body>`. Compare
+it in constant time. Phola sends `incident.created` and `action.failed`, and tries three times.

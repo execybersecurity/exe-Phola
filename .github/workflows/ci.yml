@@ -26,10 +26,10 @@ jobs:
         with: {python-version: "3.13", cache: pip}
       - run: sudo apt-get update && sudo apt-get install -y nftables
       - run: pip install -e ".[dev]"
-      - run: sudo env "PATH=$PATH" AEGIS_TEST_NFTABLES=1 python -m pytest tests/test_nftables.py
+      - run: sudo env "PATH=$PATH" PHOLA_TEST_NFTABLES=1 python -m pytest tests/test_nftables.py
   container:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t aegis .
-      - run: docker run --rm aegis --version
+      - run: docker build -t phola .
+      - run: docker run --rm phola --version

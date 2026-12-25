@@ -3,19 +3,19 @@ import time
 import pytest
 from conftest import SQLI, access
 
-from aegis.cli import main
-from aegis.config import load_config
+from phola.cli import main
+from phola.config import load_config
 
 
 @pytest.fixture
 def config(tmp_path):
-    path = tmp_path / "aegis.yaml"
+    path = tmp_path / "phola.yaml"
     path.write_text(f"data_dir: {tmp_path / 'data'}\n")
     return str(path)
 
 
 def test_init_writes_a_valid_config(tmp_path, capsys):
-    path = str(tmp_path / "etc" / "aegis.yaml")
+    path = str(tmp_path / "etc" / "phola.yaml")
     assert main(["-c", path, "init"]) == 0
     assert load_config(path).firewall.backend == "dry-run"
     assert main(["-c", path, "check"]) == 0
@@ -47,14 +47,14 @@ def test_rule_replay(config, tmp_path, capsys):
 
 
 def test_real_workers_run_and_stop(make, tmp_path):
-    from aegis.engine import Engine
-    from aegis.store import Store
+    from phola.engine import Engine
+    from phola.store import Store
 
     log = tmp_path / "access.log"
     log.touch()
     h = make(sources=[{"name": "w", "path": str(log), "format": "access"}],
              response={"default_mode": "auto"})
-    store = Store(h.config.data_dir / "aegis.db")
+    store = Store(h.config.data_dir / "phola.db")
     engine = Engine(h.config, store)
     engine.start()
     try:

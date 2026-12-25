@@ -1,6 +1,6 @@
 # Detection rules
 
-The built-in rules are in [`default.yaml`](../src/aegis/rules/default.yaml). Add files with
+The built-in rules are in [`default.yaml`](../src/phola/rules/default.yaml). Add files with
 `rules_files`. A rule with an existing id replaces it, which is how you tune a built-in rule.
 
 ```yaml
@@ -31,9 +31,9 @@ Two options cover patterns that a simple count misses:
 ## Test before you deploy
 
 ```bash
-aegis -c /etc/aegis/aegis.yaml check
-aegis -c /etc/aegis/aegis.yaml test-rules /var/log/nginx/access.log
-aegis -c /etc/aegis/aegis.yaml test-rules /var/log/auth.log --format sshd
+phola -c /etc/phola/phola.yaml check
+phola -c /etc/phola/phola.yaml test-rules /var/log/nginx/access.log
+phola -c /etc/phola/phola.yaml test-rules /var/log/auth.log --format sshd
 ```
 
 The replay takes no action. It treats the whole file as one moment, so threshold rules match more

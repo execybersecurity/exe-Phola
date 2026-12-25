@@ -2,8 +2,8 @@ import pytest
 from conftest import SQLI, access
 from fastapi.testclient import TestClient
 
-from aegis.api import create_app
-from aegis.security import Accounts, hash_password, verify_password
+from phola.api import create_app
+from phola.security import Accounts, hash_password, verify_password
 
 PASSWORD = "correct horse battery"
 
@@ -86,9 +86,9 @@ def test_login_is_throttled(app):
 
 def test_logout_ends_the_session(app):
     client = sign_in(app, "viewer")
-    cookie = client.cookies["aegis_session"]
+    cookie = client.cookies["phola_session"]
     client.post("/api/v1/logout")
-    client.cookies.set("aegis_session", cookie)
+    client.cookies.set("phola_session", cookie)
     assert client.get("/api/v1/me").status_code == 401
 
 
@@ -142,7 +142,7 @@ def test_metrics(app, h):
     h.engine.process_lines("access", [access("203.0.113.9", SQLI)], "web")
     token = Accounts(h.store).create_token("prom", "metrics")
     text = TestClient(app).get("/metrics", headers={"Authorization": f"Bearer {token}"}).text
-    assert 'aegis_incidents{severity="high",status="awaiting_approval"} 1' in text
+    assert 'phola_incidents{severity="high",status="awaiting_approval"} 1' in text
 
 
 def test_search_and_filters(app, h):

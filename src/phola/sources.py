@@ -5,8 +5,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from aegis.parsers import MAX_LINE
-from aegis.store import Store
+from phola.parsers import MAX_LINE
+from phola.store import Store
 
 CHUNK = 4 * 1024 * 1024
 

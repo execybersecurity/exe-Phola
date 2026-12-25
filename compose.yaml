@@ -1,7 +1,7 @@
 services:
-  aegis:
+  phola:
     build: .
-    image: aegis:1.0.0
+    image: phola:1.0.0
     restart: unless-stopped
     network_mode: host          # blocks must apply to the host, not to a container network
     cap_drop: [ALL]
@@ -10,8 +10,8 @@ services:
     read_only: true
     tmpfs: [/tmp]
     volumes:
-      - ./config:/etc/aegis:ro
+      - ./config:/etc/phola:ro
       - /var/log:/var/log:ro
-      - aegis-data:/var/lib/aegis
+      - phola-data:/var/lib/phola
 volumes:
-  aegis-data:
+  phola-data:

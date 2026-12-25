@@ -6,14 +6,14 @@ are limited to 10 MB and need a `Content-Length` header.
 ## For machines: bearer tokens
 
 ```bash
-aegis token create edge-1 --scope ingest
-aegis token create prometheus --scope metrics
+phola token create edge-1 --scope ingest
+phola token create prometheus --scope metrics
 ```
 
 ### Send logs from another server
 
 ```bash
-curl https://aegis.example/api/v1/ingest \
+curl https://phola.example/api/v1/ingest \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"source": "edge-1", "format": "sshd", "lines": ["..."]}'
 # {"accepted": 1, "ignored": 0}
@@ -24,8 +24,8 @@ Whoever holds an ingest token can cause blocks, so give each sender its own toke
 
 ### Metrics
 
-`GET /metrics` returns Prometheus text: `aegis_incidents`, `aegis_actions`, `aegis_service_up` and
-`aegis_open_vulnerabilities`. `GET /healthz` needs no token and returns 200 or 503.
+`GET /metrics` returns Prometheus text: `phola_incidents`, `phola_actions`, `phola_service_up` and
+`phola_open_vulnerabilities`. `GET /healthz` needs no token and returns 200 or 503.
 
 ## For the dashboard: sessions
 
