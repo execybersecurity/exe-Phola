@@ -12,7 +12,7 @@ jobs:
     strategy:
       matrix: {python: ["3.11", "3.12", "3.13"]}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: {python-version: "${{ matrix.python }}", cache: pip}
       - run: pip install -e ".[dev]"
@@ -21,7 +21,7 @@ jobs:
   firewall:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip}
       - run: sudo apt-get update && sudo apt-get install -y nftables
@@ -30,6 +30,6 @@ jobs:
   container:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t phola .
       - run: docker run --rm phola --version
