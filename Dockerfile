@@ -1,10 +1,10 @@
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN python -m venv /opt/phola && /opt/phola/bin/pip install --no-cache-dir .
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 # File capabilities let the unprivileged user run nft when NET_ADMIN is granted.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends nftables libcap2-bin \
